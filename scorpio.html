@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mod Title - Download</title>
+  
+  <!-- Internal CSS -->
+  <style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #bccad6, #cfe0e8, #8d9db6, #b7d7e8);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    margin: 0;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 12px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo img {
+    height: 45px;
+}
+
+/* Nav Links */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 20px;
+    position: relative;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    padding: 8px 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #333;
+    color: white;
+    border-radius: 6px;
+}
+
+/* Dropdown Menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    z-index: 999;
+}
+
+.dropdown-content li {
+    margin: 0;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px 14px;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background-color: #333;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Single Mod Section */
+.mod-detail {
+  padding: 60px 20px;
+  text-align: center;
+}
+.mod-container {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  max-width: 900px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.mod-container img.main-img {
+  max-width: 60%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.mod-container h1 {
+  margin-bottom: 15px;
+}
+.mod-container p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  color: #222;
+}
+.download-btn {
+  background: #333;
+  color: white;
+  padding: 16px 35px;  
+  margin: 20px 0;       
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block; 
+}
+.download-btn:hover {
+  background: #555;
+}
+
+/* Gallery */
+.mod-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+.mod-gallery img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+  border-top: 1px solid #ccc;
+  margin-top: 40px;
+}
+.social-icons {
+  margin-top: 10px;
+}
+.social-icons a {
+  margin: 0 10px;
+  color: #000;
+  font-size: 20px;
+  text-decoration: none;
+}
+.social-icons a:hover {
+  color: #555;
+}
+
+/* Fullscreen Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.modal img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  transition: transform 0.3s;
+  cursor: zoom-in;
+}
+.modal img.zoomed {
+  transform: scale(1.8);
+  cursor: zoom-out;
+}
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  transform: translateY(-50%);
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+  </style>
+
+  <!-- FontAwesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">
+      <a href="wildar.html">
+      <img src="https://wildar.in/wp-content/uploads/2025/08/cropped-20250821_200951-scaled-1.png" alt="Logo">
+    </a>
+    </div>
+    <ul>
+      <li><a href="bus.html">Bus</a></li>
+      <li><a href="truck.html">Truck</a></li>
+      <li><a href="map.html">Map</a></li>
+      <li><a href="car.html">Cars</a></li>
+      <li><a href="traffic.html">Traffic</a></li>
+      <li class="dropdown">
+        <a href="#">Mods ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#allmods">All Mods</a></li>
+          <li><a href="#free">Free Mods</a></li>
+          <li><a href="#paid">Paid Mods</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Single Mod Section -->
+  <section class="mod-detail">
+    <div class="mod-container">
+      <img class="main-img" src="https://raw.githubusercontent.com/yash110-prog/slot/refs/heads/main/227300_s50.jpg" alt="Mod Image">
+      <h1>Scorpio</h1>
+      <p>
+         ✅ Features:<br>
+         Fully detailed 3D model of Scorpio Classic S11<br>
+         Realistic interior with dashboard, steering & controls<br>
+         Smooth driving physics & handling<br>
+         Original engine sounds<br>
+         High-quality textures & shining body design<br>
+         Working lights, indicators & mirrors<br>
+         This mod brings the true Indian SUV experience into ETS2. Perfect for city drives and long highways!<br><br>
+         
+         📌 Tested on: ETS2 1.55<br>
+         📌 Compatible with: 1.50-1.55
+      </p>
+  
+      <!-- Gallery -->
+      <div class="mod-gallery">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+1" alt="Screenshot 1">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+2" alt="Screenshot 2">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+3" alt="Screenshot 3">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+4" alt="Screenshot 4">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+5" alt="Screenshot 5">
+        <img src="https://via.placeholder.com/400x250?text=Screenshot+6" alt="Screenshot 6">
+      </div>
+
+      <a href="#" class="download-btn">⬇ Download Mod</a>
+    </div>
+  </section>
+
+  <!-- Fullscreen Modal -->
+  <div id="imgModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+    <img id="modalImg">
+    <span class="next" onclick="changeSlide(1)">&#10095;</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Mods Website | Connect with us:</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-discord"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const galleryImages = document.querySelectorAll('.main-img, .mod-gallery img');
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    let currentIndex = 0;
+
+    // Open modal when clicking any image
+    galleryImages.forEach((img, index) => {
+      img.addEventListener("click", () => {
+        currentIndex = index;
+        showImage();
+      });
+    });
+
+    function showImage() {
+      modal.style.display = "flex";
+      modalImg.src = galleryImages[currentIndex].src;
+      modalImg.classList.remove("zoomed");
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + galleryImages.length) % galleryImages.length;
+      showImage();
+    }
+
+    // Zoom in/out toggle
+    modalImg.addEventListener("click", () => {
+      modalImg.classList.toggle("zoomed");
+    });
+
+    // Close modal when clicking outside the image
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

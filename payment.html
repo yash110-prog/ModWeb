@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #bccad6, #cfe0e8, #8d9db6, #b7d7e8);
+      background-size: 400% 400%;
+      animation: gradientAnimation 15s ease infinite;
+      color: #333;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo img {
+      height: 45px;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #333;
+      color: white;
+      border-radius: 6px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      top: 100%;
+      left: 0;
+      min-width: 160px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      border-radius: 6px;
+      z-index: 999;
+    }
+
+    .dropdown-content li { margin: 0; }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+      color: black;
+    }
+    .dropdown-content a:hover {
+      background-color: #333;
+      color: white;
+    }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      margin: 0 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      background: #ddd;
+      transition: 0.3s;
+    }
+    .tab-btn.active {
+      background: #28a745;
+      color: white;
+    }
+
+    /* Content box */
+    .tab-content {
+      display: none;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      max-width: 500px;
+      margin: auto;
+    }
+    .tab-content.active { display: block; }
+
+    /* UPI Apps */
+    .upi-buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+    }
+    .upi-btn {
+      background: #007bff;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+    .upi-btn:hover { background: #0056b3; }
+
+    /* QR */
+    .qr-box { text-align: center; }
+    .qr-box img {
+      width: 200px;
+      margin: 20px 0;
+    }
+
+    /* Layout for Payment + Price Menu */
+    .payment-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .payment-box {
+      flex: 2;
+    }
+
+    .price-menu {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .price-menu h2, .price-menu h3 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      text-align: center;
+      
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+
+    .price-item span:last-child {
+      font-weight: bold;
+      color: #28a745; /* highlight price green */
+    }
+
+    /* Buttons */
+    .purchase-btn {
+      width: 100%;
+      display: inline-block;
+      background: #28a745;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .purchase-btn:hover { background: #218838; }
+
+    /* Timer */
+    .timer {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #dc3545;
+    }
+
+    footer {
+      background: #ffffff;
+      padding: 15px 20px;
+      text-align: center;
+      color: #000000;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    .footer-container p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: #000000;
+    }
+
+    .social-icons {
+      margin: 10px 0;
+    }
+
+    .social-icons a {
+      color: #000000;
+      font-size: 1.4rem;
+      margin: 0 10px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff0000;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="https://wildar.in/wp-content/uploads/2025/08/cropped-20250821_200951-scaled-1.png" alt="Logo">
+    </div>
+    <ul>
+      <li><a href="#bus">Bus</a></li>
+      <li><a href="#truck">Truck</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#cars">Cars</a></li>
+      <li><a href="#">Traffic</a></li>
+      <li class="dropdown">
+        <a href="#">Mods ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#allmods">All Mods</a></li>
+          <li><a href="#free">Free Mods</a></li>
+          <li><a href="paid.html">Paid Mods</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+<section class="payment-section container">
+  <h2>💳 Complete Your Payment</h2>
+
+  <div class="payment-wrapper">
+    <!-- Payment Box -->
+    <div class="payment-box">
+      <!-- Timer -->
+      <div class="timer" id="timer">Session Expires in: 05:00</div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('upi')">UPI Apps</button>
+        <button class="tab-btn" onclick="openTab('qr')">QR Scan</button>
+      </div>
+
+      <!-- UPI Payment -->
+      <div id="upi" class="tab-content active">
+        <h3>Select UPI App</h3>
+        <div class="upi-buttons">
+          <button type="button" class="upi-btn">GPay</button>
+          <button type="button" class="upi-btn">PhonePe</button>
+          <button type="button" class="upi-btn">Paytm</button>
+        </div>
+        <h1 style="text-align:center; margin-top:20px;">Coming Soon...</h1>
+      </div>
+
+      <!-- QR Scan -->
+      <div id="qr" class="tab-content">
+        <div class="qr-box">
+          <h3>Scan & Pay</h3>
+          <img src="Screenshot_2025-08-27-12-50-10-686_com.google.android.apps.nbu.paisa.user-edit.jpg" alt="QR Code">
+          <p>Use any UPI app to scan and pay.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Menu on Right -->
+    <div class="price-menu">
+      <h3>🛠 Mods Price Menu</h3>
+      <div class="price-item">
+        <span class="mod-name">Bus Mod</span>
+        <span class="mod-price">₹199</span>
+      </div>
+      <div class="price-item">
+        <span class="mod-name">Truck Mod</span>
+        <span class="mod-price">₹249</span>
+      </div>
+      <div class="price-item">
+        <span class="mod-name">Car Mod</span>
+        <span class="mod-price">₹299</span>
+      </div>
+      <div class="price-item">
+        <span class="mod-name">Traffic Mod</span>
+        <span class="mod-price">₹149</span>
+      </div>
+      <div class="price-item">
+        <span class="mod-name">Map Pack</span>
+        <span class="mod-price">₹349</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="social-icons">
+      <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://discord.com/" target="_blank" ><i class="fab fa-discord"></i></a>
+    </div>
+    <p>© 2025 Mods Website. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Tabs switch
+  function openTab(tabId) {
+    let contents = document.querySelectorAll('.tab-content');
+    let buttons = document.querySelectorAll('.tab-btn');
+    contents.forEach(c => c.classList.remove('active'));
+    buttons.forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Countdown Timer
+  let timeLeft = 5 * 60;
+  let timer = document.getElementById('timer');
+
+  let countdown = setInterval(function() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+    timer.innerHTML = "Session Expires in: " + minutes + ":" + seconds;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      timer.innerHTML = "❌ Session Expired. Refreshing...";
+      setTimeout(() => { location.reload(); }, 2000);
+    }
+    timeLeft -= 1;
+  }, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+/* General Body with Animated Gradient */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #aaaaaa, #ffffff, #a9d0f3, #aaaaaa,#ffffff);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    margin: 0;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Gradient Animation */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+    padding: 12px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo img {
+    height: 45px;
+}
+
+/* Nav Links */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 20px;
+    position: relative;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    padding: 8px 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #333;
+    color: white;
+    border-radius: 6px;
+}
+
+/* Admin Button Styling */
+
+
+/* Dropdown Menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    border-radius: 6px;
+    z-index: 999;
+}
+
+.dropdown-content li {
+    margin: 0;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px 14px;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background-color: #333;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Sections */
+.container {
+    padding: 80px 20px;
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+/* New Release Section */
+.new-release {
+    padding: 1cqmax 20px;
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+.new-release h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+/* Container for cards */
+.release-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Glass Effect Cards */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+    color: #000000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Card Image */
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* Card Title */
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+/* Card Description */
+.card p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Overlay for Clickable Cards */
+.card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(102, 126, 234, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 16px;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.view-details {
+    background: rgba(102, 126, 234, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.card:hover .view-details {
+    transform: translateY(0);
+}
+/* Popular Mods Section */
+.popular-mods {
+    padding: 30px 20px;
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+.popular-mods h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+/* 3-3 division */
+.popular-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Reuse card styles */
+.popular-container .card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: #000000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.popular-container .card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.popular-container .card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.popular-container .card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.popular-container .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+    .popular-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .popular-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Footer */
+footer {
+    background: #ffffff;   /* white background */
+    padding: 15px 20px;    /* reduced size */
+    text-align: center;
+    color: #000000;        /* black text */
+    margin-top: 30px;
+    font-size: 0.9rem;     /* slightly smaller text */
+}
+
+.footer-container p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #000000;        /* black text */
+}
+
+.social-icons {
+    margin: 10px 0;
+}
+
+.social-icons a {
+    color: #000000;        /* black icons */
+    font-size: 1.4rem;     /* slightly smaller icons */
+    margin: 0 10px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+    color: #ff0000;        /* dark gray on hover */
+    transform: scale(1.1);
+}
+
+/* Price and Category Tags */
+.price {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.free {
+    background: #27ae60;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.category-tag {
+    background: #f39c12;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.gallery-preview {
+    margin-top: 10px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.gallery-preview small {
+    color: #666;
+    font-size: 0.8rem;
+}

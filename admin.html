@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Mods Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    
+    .admin-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+    }
+    
+    .admin-tabs {
+      display: flex;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ddd;
+    }
+    
+    .tab-btn {
+      padding: 15px 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .tab-btn.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+    
+    .btn-success {
+      background: #27ae60;
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: #229954;
+    }
+    
+    /* Form button spacing */
+    #addModForm .btn {
+      margin-right: 10px;
+    }
+    
+    #addModForm .btn:last-child {
+      margin-right: 0;
+    }
+    
+    .mods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .mod-card {
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+    
+    .mod-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .mod-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    
+    .mod-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      background: #555;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2em;
+      font-weight: bold;
+      color: #667eea;
+    }
+    
+    .stat-label {
+      color: #666;
+      margin-top: 5px;
+    }
+    
+    /* Image Gallery Styles */
+    .image-gallery-upload {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    
+    .gallery-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+    
+    .gallery-input {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    
+    .gallery-input input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    
+    .gallery-input input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+    
+    .btn-remove {
+      background: #dc3545;
+      color: white;
+      padding: 8px 12px;
+      font-size: 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    .btn-remove:hover {
+      background: #c82333;
+    }
+    
+    .gallery-controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .gallery-input {
+      position: relative;
+    }
+    
+    .gallery-input .btn-remove {
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      z-index: 10;
+    }
+    
+    .gallery-preview {
+      background: #f8f9fa;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    
+    .gallery-preview h4 {
+      margin: 0 0 15px 0;
+      color: #333;
+      font-size: 16px;
+    }
+    
+    .preview-images {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    
+    .preview-image {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .preview-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .preview-image .placeholder {
+      color: #6c757d;
+      font-size: 12px;
+      text-align: center;
+    }
+    
+    .preview-image .remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(220, 53, 69, 0.9);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 10px;
+      cursor: pointer;
+      display: none;
+    }
+    
+    .preview-image:hover .remove-btn {
+      display: block;
+    }
+    
+    /* Mini Gallery in Mod Cards */
+    .mod-gallery-preview {
+      margin: 10px 0;
+    }
+    
+    .mod-gallery-preview small {
+      display: block;
+      margin-bottom: 5px;
+      color: #666;
+      font-size: 12px;
+    }
+    
+    .mini-gallery {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    
+    .mini-gallery img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+    
+    /* Responsive for gallery */
+    @media (max-width: 768px) {
+      .image-gallery-upload {
+        grid-template-columns: 1fr;
+      }
+      
+      .preview-images {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+      <p>Manage your mods website</p>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMods">0</div>
+        <div class="stat-label">Total Mods</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="freeMods">0</div>
+        <div class="stat-label">Free Mods</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="paidMods">0</div>
+        <div class="stat-label">Paid Mods</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="categories">5</div>
+        <div class="stat-label">Categories</div>
+      </div>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="showTab('add-mod')">Add New Mod</button>
+      <button class="tab-btn" onclick="showTab('manage-mods')">Manage Mods</button>
+      <button class="tab-btn" onclick="showTab('categories')">Categories</button>
+    </div>
+    
+    <!-- Add New Mod Tab -->
+    <div id="add-mod" class="tab-content active">
+      <h2><i class="fas fa-plus"></i> Add New Mod</h2>
+      <form id="addModForm">
+        <div class="form-group">
+          <label for="modTitle">Mod Title *</label>
+          <input type="text" id="modTitle" name="title" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modDescription">Description *</label>
+          <textarea id="modDescription" name="description" rows="4" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="modAuthor">Mod Author *</label>
+          <input type="text" id="modAuthor" name="author" placeholder="Enter the author/creator name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modImage">Main Image URL *</label>
+          <input type="url" id="modImage" name="image" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Image Gallery (Add as many images as you want)</label>
+          <div class="image-gallery-upload">
+            <div class="gallery-inputs" id="galleryInputs">
+              <div class="gallery-input">
+                <input type="url" name="gallery1" placeholder="Gallery Image 1 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;">×</button>
+              </div>
+              <div class="gallery-input">
+                <input type="url" name="gallery2" placeholder="Gallery Image 2 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;">×</button>
+              </div>
+              <div class="gallery-input">
+                <input type="url" name="gallery3" placeholder="Gallery Image 3 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;"></button>
+              </div>
+              <div class="gallery-input">
+                <input type="url" name="gallery4" placeholder="Gallery Image 4 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;"></button>
+              </div>
+              <div class="gallery-input">
+                <input type="url" name="gallery5" placeholder="Gallery Image 5 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;"></button>
+              </div>
+              <div class="gallery-input">
+                <input type="url" name="gallery6" placeholder="Gallery Image 6 URL">
+                <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+                <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;"></button>
+              </div>
+            </div>
+            <div class="gallery-controls">
+              <button type="button" class="btn btn-success" onclick="addGalleryField()">
+                <i class="fas fa-plus"></i> Add More Images
+              </button>
+            </div>
+            <div class="gallery-preview" id="galleryPreview">
+              <h4>Gallery Preview</h4>
+              <div class="preview-images" id="previewImages"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="modCategory">Category *</label>
+          <select id="modCategory" name="category" required>
+            <option value="">Select Category</option>
+            <option value="bus">Bus</option>
+            <option value="truck">Truck</option>
+            <option value="car">Car</option>
+            <option value="map">Map</option>
+            <option value="traffic">Traffic</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="modType">Type *</label>
+          <select id="modType" name="type" required>
+            <option value="">Select Type</option>
+            <option value="free">Free</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="modPrice">Price (for paid mods) - ₹</label>
+          <input type="number" id="modPrice" name="price" min="0" step="0.01" placeholder="Enter price in ₹">
+        </div>
+        
+        <div class="form-group">
+          <label for="modLink">Download Link</label>
+          <input type="url" id="modLink" name="link">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-save"></i> Add Mod
+        </button>
+        <button type="button" class="btn btn-secondary" id="cancelEditBtn" onclick="resetForm()" style="display: none;">
+          <i class="fas fa-times"></i> Cancel Edit
+        </button>
+      </form>
+    </div>
+    
+    <!-- Manage Mods Tab -->
+    <div id="manage-mods" class="tab-content">
+      <h2><i class="fas fa-edit"></i> Manage Existing Mods</h2>
+      <div class="mods-grid" id="modsGrid">
+        <!-- Mods will be loaded here dynamically -->
+      </div>
+    </div>
+    
+    <!-- Categories Tab -->
+    <div id="categories" class="tab-content">
+      <h2><i class="fas fa-tags"></i> Manage Categories</h2>
+      <div class="categories-list">
+        <div class="category-item">
+          <h3>Bus</h3>
+          <p>Bus-related mods and vehicles</p>
+          <button class="btn btn-success">Edit</button>
+        </div>
+        <div class="category-item">
+          <h3>Truck</h3>
+          <p>Truck and heavy vehicle mods</p>
+          <button class="btn btn-success">Edit</button>
+        </div>
+        <div class="category-item">
+          <h3>Car</h3>
+          <p>Car and automobile mods</p>
+          <button class="btn btn-success">Edit</button>
+        </div>
+        <div class="category-item">
+          <h3>Map</h3>
+          <p>Map expansions and locations</p>
+          <button class="btn btn-success">Edit</button>
+        </div>
+        <div class="category-item">
+          <h3>Traffic</h3>
+          <p>Traffic and AI improvements</p>
+          <button class="btn btn-success">Edit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // Load mods from server
+    let mods = [];
+
+    async function fetchMods() {
+      const res = await fetch((window.API_BASE || '') + '/api/mods');
+      mods = await res.json();
+      updateStats();
+      if (document.getElementById('manage-mods').classList.contains('active')) {
+        loadMods();
+      }
+    }
+
+    // Tab functionality
+    function showTab(tabName) {
+      // Hide all tab contents
+      const tabContents = document.querySelectorAll('.tab-content');
+      tabContents.forEach(content => content.classList.remove('active'));
+      
+      // Remove active class from all tab buttons
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+      
+      // Show selected tab content
+      document.getElementById(tabName).classList.add('active');
+      
+      // Add active class to clicked button
+      event.target.classList.add('active');
+      
+      // Load content based on tab
+      if (tabName === 'manage-mods') {
+        loadMods();
+      }
+    }
+
+    // Load mods for management
+    function loadMods() {
+      const modsGrid = document.getElementById('modsGrid');
+      modsGrid.innerHTML = '';
+      
+      mods.forEach(mod => {
+        const modCard = document.createElement('div');
+        modCard.className = 'mod-card';
+        modCard.innerHTML = `
+          <img src="${mod.image}" alt="${mod.title}">
+          <h3>${mod.title}</h3>
+          <p>${mod.description}</p>
+          <p><strong>Author:</strong> ${mod.author || 'Unknown'}</p>
+          <p><strong>Category:</strong> ${mod.category}</p>
+          <p><strong>Type:</strong> ${mod.type}</p>
+                     ${mod.price > 0 ? `<p><strong>Price:</strong> ₹${mod.price}</p>` : ''}
+          <p><strong>Gallery Images:</strong> ${mod.gallery ? mod.gallery.length : 0} images</p>
+          ${mod.gallery && mod.gallery.length > 0 ? `
+            <div class="mod-gallery-preview">
+              <small>Gallery Preview:</small>
+              <div class="mini-gallery">
+                ${mod.gallery.slice(0, 3).map(img => `<img src="${img}" alt="Gallery" onerror="this.style.display='none'">`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div class="mod-actions">
+            <button class="btn btn-success" onclick="editMod(${mod.id})">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-danger" onclick="deleteMod(${mod.id})">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        `;
+        modsGrid.appendChild(modCard);
+      });
+      
+      updateStats();
+    }
+
+    // Update statistics
+    function updateStats() {
+      document.getElementById('totalMods').textContent = mods.length;
+      document.getElementById('freeMods').textContent = mods.filter(mod => mod.type === 'free').length;
+      document.getElementById('paidMods').textContent = mods.filter(mod => mod.type === 'paid').length;
+    }
+
+    // Add new mod or update existing mod
+    document.getElementById('addModForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const isEditMode = e.target.dataset.editMode === 'true';
+      const editId = parseInt(e.target.dataset.editId);
+      
+      // Collect gallery images from all dynamic fields
+      const gallery = [];
+      const galleryInputs = document.querySelectorAll('#galleryInputs .gallery-input input');
+      galleryInputs.forEach(input => {
+        const galleryUrl = input.value.trim();
+        if (galleryUrl) {
+          gallery.push(galleryUrl);
+        }
+      });
+      
+      if (isEditMode) {
+        // Update existing mod
+        const modIndex = mods.findIndex(m => m.id === editId);
+        if (modIndex !== -1) {
+          mods[modIndex] = {
+            ...mods[modIndex], // Keep existing ID and other properties
+            title: formData.get('title'),
+            description: formData.get('description'),
+            author: formData.get('author'),
+            image: formData.get('image'),
+            gallery: gallery,
+            category: formData.get('category'),
+            type: formData.get('type'),
+            price: parseFloat(formData.get('price')) || 0,
+            link: formData.get('link')
+          };
+          
+          await fetch((window.API_BASE || '') + `/api/mods/${editId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(mods[modIndex])
+          });
+          alert('Mod updated successfully!');
+        }
+      } else {
+        // Add new mod
+        const newMod = {
+          title: formData.get('title'),
+          description: formData.get('description'),
+          author: formData.get('author'),
+          image: formData.get('image'),
+          gallery: gallery,
+          category: formData.get('category'),
+          type: formData.get('type'),
+          price: parseFloat(formData.get('price')) || 0,
+          link: formData.get('link')
+        };
+        const res = await fetch((window.API_BASE || '') + '/api/mods', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newMod)
+        });
+        const created = await res.json();
+        mods.push(created);
+        alert('Mod added successfully! It will now appear in the ' + created.category + ' category.');
+      }
+      
+      // Reset form and exit edit mode
+      resetForm();
+      updateStats();
+      
+      // If editing, refresh the manage mods view
+      if (isEditMode) {
+        showTab('manage-mods');
+      }
+    });
+
+    // Edit mod
+    function editMod(id) {
+      const mod = mods.find(m => m.id === id);
+      if (mod) {
+        // Populate the form with existing mod data
+        document.getElementById('modTitle').value = mod.title;
+        document.getElementById('modDescription').value = mod.description;
+        document.getElementById('modAuthor').value = mod.author || '';
+        document.getElementById('modImage').value = mod.image;
+        document.getElementById('modCategory').value = mod.category;
+        document.getElementById('modType').value = mod.type;
+        document.getElementById('modPrice').value = mod.price || '';
+        document.getElementById('modLink').value = mod.link || '';
+        
+        // Populate gallery fields
+        resetGalleryFields();
+        if (mod.gallery && mod.gallery.length > 0) {
+          const galleryInputs = document.querySelectorAll('#galleryInputs .gallery-input input');
+          mod.gallery.forEach((imageUrl, index) => {
+            if (galleryInputs[index]) {
+              galleryInputs[index].value = imageUrl;
+              // Trigger preview for each image
+              const previewBtn = galleryInputs[index].nextElementSibling;
+              if (previewBtn) {
+                previewBtn.click();
+              }
+            }
+          });
+        }
+        
+        // Change form to edit mode
+        const form = document.getElementById('addModForm');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const formTitle = document.querySelector('#add-mod h2');
+        const cancelBtn = document.getElementById('cancelEditBtn');
+        
+        form.dataset.editMode = 'true';
+        form.dataset.editId = mod.id;
+        submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Mod';
+        formTitle.innerHTML = '<i class="fas fa-edit"></i> Edit Mod';
+        cancelBtn.style.display = 'inline-block';
+        
+        // Switch to add mod tab
+        showTab('add-mod');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Delete mod
+    async function deleteMod(id) {
+      if (confirm('Are you sure you want to delete this mod?')) {
+        await fetch((window.API_BASE || '') + `/api/mods/${id}`, { method: 'DELETE' });
+        mods = mods.filter(m => m.id !== id);
+        loadMods();
+        alert('Mod deleted successfully!');
+      }
+    }
+
+    // Initialize stats on page load
+    fetchMods();
+    
+    // Initialize gallery preview
+    resetGalleryFields();
+    
+    // Image gallery functions
+    function previewImage(button) {
+      const input = button.previousElementSibling;
+      const imageUrl = input.value.trim();
+      
+      if (imageUrl) {
+        const previewContainer = document.getElementById('previewImages');
+        const imageIndex = Array.from(button.parentElement.parentElement.children).indexOf(button.parentElement);
+        
+        // Create or update preview image
+        let previewImage = previewContainer.children[imageIndex];
+        if (!previewImage) {
+          previewImage = document.createElement('div');
+          previewImage.className = 'preview-image';
+          previewContainer.appendChild(previewImage);
+        }
+        
+        previewImage.innerHTML = `
+          <img src="${imageUrl}" alt="Gallery Image ${imageIndex + 1}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>Invalid URL</div>'">
+          <button class="remove-btn" onclick="removeGalleryImage(${imageIndex})">×</button>
+        `;
+      }
+    }
+    
+    function removeGalleryImage(index) {
+      const previewContainer = document.getElementById('previewImages');
+      const inputContainer = document.getElementById('galleryInputs');
+      
+      // Clear the input
+      const input = inputContainer.children[index].querySelector('input');
+      if (input) {
+        input.value = '';
+      }
+      
+      // Clear the preview
+      const previewImage = previewContainer.children[index];
+      if (previewImage) {
+        previewImage.innerHTML = '<div class="placeholder">No Image</div>';
+      }
+    }
+    
+    function initializeGalleryPreview() {
+      const previewContainer = document.getElementById('previewImages');
+      previewContainer.innerHTML = '';
+      
+      // Create placeholder preview slots for all current gallery inputs
+      const galleryInputs = document.querySelectorAll('#galleryInputs .gallery-input');
+      galleryInputs.forEach((input, index) => {
+        const previewImage = document.createElement('div');
+        previewImage.className = 'preview-image';
+        previewImage.innerHTML = '<div class="placeholder">No Image</div>';
+        previewContainer.appendChild(previewImage);
+      });
+      
+      // Show remove buttons for fields beyond the first 2
+      updateRemoveButtons();
+    }
+    
+    // Add event listeners for gallery inputs
+    document.addEventListener('DOMContentLoaded', function() {
+      const galleryInputs = document.querySelectorAll('.gallery-input input');
+      galleryInputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          if (this.value.trim()) {
+            const button = this.nextElementSibling;
+            previewImage(button);
+          }
+        });
+      });
+    });
+    
+    // Add new gallery field
+    function addGalleryField() {
+      const galleryInputs = document.getElementById('galleryInputs');
+      const newIndex = galleryInputs.children.length + 1;
+      
+      const newField = document.createElement('div');
+      newField.className = 'gallery-input';
+      newField.innerHTML = `
+        <input type="url" name="gallery${newIndex}" placeholder="Gallery Image ${newIndex} URL">
+        <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+        <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)">×</button>
+      `;
+      
+      galleryInputs.appendChild(newField);
+      
+      // Add event listener to new input
+      const newInput = newField.querySelector('input');
+      newInput.addEventListener('blur', function() {
+        if (this.value.trim()) {
+          const button = this.nextElementSibling;
+          previewImage(button);
+        }
+      });
+      
+      // Update preview container
+      updateGalleryPreview();
+      updateRemoveButtons();
+    }
+    
+    // Remove gallery field
+    function removeGalleryField(button) {
+      const field = button.parentElement;
+      const fieldIndex = Array.from(field.parentElement.children).indexOf(field);
+      
+      // Remove the field
+      field.remove();
+      
+      // Update preview container
+      updateGalleryPreview();
+      updateRemoveButtons();
+      
+      // Rename remaining fields to maintain sequential naming
+      renameGalleryFields();
+    }
+    
+    // Update gallery preview to match current fields
+    function updateGalleryPreview() {
+      const previewContainer = document.getElementById('previewImages');
+      const galleryInputs = document.querySelectorAll('#galleryInputs .gallery-input');
+      
+      previewContainer.innerHTML = '';
+      
+      galleryInputs.forEach((input, index) => {
+        const previewImage = document.createElement('div');
+        previewImage.className = 'preview-image';
+        previewImage.innerHTML = '<div class="placeholder">No Image</div>';
+        previewContainer.appendChild(previewImage);
+      });
+    }
+    
+    // Show/hide remove buttons (keep first 2 fields always)
+    function updateRemoveButtons() {
+      const removeButtons = document.querySelectorAll('.btn-remove');
+      removeButtons.forEach((button, index) => {
+        if (index < 2) {
+          button.style.display = 'none';
+        } else {
+          button.style.display = 'block';
+        }
+      });
+    }
+    
+    // Rename gallery fields to maintain sequential naming
+    function renameGalleryFields() {
+      const galleryInputs = document.querySelectorAll('#galleryInputs .gallery-input input');
+      galleryInputs.forEach((input, index) => {
+        input.name = `gallery${index + 1}`;
+        input.placeholder = `Gallery Image ${index + 1} URL`;
+      });
+    }
+    
+    // Reset gallery fields to default 6 fields
+    function resetGalleryFields() {
+      const galleryInputs = document.getElementById('galleryInputs');
+      
+      // Remove all existing fields
+      galleryInputs.innerHTML = '';
+      
+      // Add back 6 default fields
+      for (let i = 1; i <= 6; i++) {
+        const newField = document.createElement('div');
+        newField.className = 'gallery-input';
+        newField.innerHTML = `
+          <input type="url" name="gallery${i}" placeholder="Gallery Image ${i} URL">
+          <button type="button" class="btn btn-secondary" onclick="previewImage(this)">Preview</button>
+          <button type="button" class="btn btn-danger btn-remove" onclick="removeGalleryField(this)" style="display: none;">×</button>
+        `;
+        
+        galleryInputs.appendChild(newField);
+        
+        // Add event listener
+        const newInput = newField.querySelector('input');
+        newInput.addEventListener('blur', function() {
+          if (this.value.trim()) {
+            const button = this.nextElementSibling;
+            previewImage(button);
+          }
+        });
+      }
+      
+      // Update preview and remove buttons
+      updateGalleryPreview();
+      updateRemoveButtons();
+    }
+    
+    // Reset form and exit edit mode
+    function resetForm() {
+      const form = document.getElementById('addModForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const formTitle = document.querySelector('#add-mod h2');
+      const cancelBtn = document.getElementById('cancelEditBtn');
+      
+      // Reset form data
+      form.reset();
+      
+      // Reset gallery fields
+      resetGalleryFields();
+      
+      // Exit edit mode
+      delete form.dataset.editMode;
+      delete form.dataset.editId;
+      
+      // Reset form appearance
+      submitBtn.innerHTML = '<i class="fas fa-save"></i> Add Mod';
+      formTitle.innerHTML = '<i class="fas fa-plus"></i> Add New Mod';
+      cancelBtn.style.display = 'none';
+      
+      // Clear gallery preview
+      const previewContainer = document.getElementById('previewImages');
+      if (previewContainer) {
+        previewContainer.innerHTML = '';
+      }
+    }
+  </script>
+</body>
+</html>

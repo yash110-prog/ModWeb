@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mod Detail - Mods Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .mod-detail-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    
+    .mod-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .mod-title {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .mod-meta {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 0;
+    }
+    
+    .meta-item {
+      background: rgba(255,255,255,0.2);
+      padding: 10px 20px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .mod-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .mod-description {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .mod-description h3 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+    
+    .mod-description p,
+    .mod-description ul {
+      color: #666;
+      line-height: 1.8;
+      font-size: 1.1em;
+    }
+    
+    .mod-description ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      margin: 0;
+    }
+    
+    .mod-description li {
+      margin-bottom: 8px;
+    }
+    
+    .mod-info {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-label {
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .info-value {
+      color: #667eea;
+      font-weight: 500;
+    }
+    
+    .price-tag {
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    
+    .free-tag {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    
+    .download-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+    
+    .download-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.3em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .gallery-section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+    
+    .gallery-section h3 {
+      color: #333;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 1.8em;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 100%;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Button Styles */
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+    }
+    
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 12px 24px;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .back-btn:hover {
+      background: #555;
+      transform: translateX(-5px);
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 100px;
+      color: #666;
+      font-size: 1.2em;
+    }
+    
+    .error {
+      text-align: center;
+      padding: 100px;
+      color: #e74c3c;
+      font-size: 1.2em;
+    }
+    
+    @media (max-width: 768px) {
+      .mod-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .mod-meta {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .mod-title {
+        font-size: 2em;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="javascript:history.back()" class="back-btn">
+    <i class="fas fa-arrow-left"></i> Back
+  </a>
+  
+  <div class="mod-detail-container">
+    <div id="loading" class="loading">
+      <i class="fas fa-spinner fa-spin"></i> Loading mod details...
+    </div>
+    
+    <div id="error" class="error" style="display: none;">
+      <i class="fas fa-exclamation-triangle"></i> Mod not found!
+    </div>
+    
+    <div id="mod-content" style="display: none;">
+      <!-- Mod Header -->
+      <div class="mod-header">
+        <h1 class="mod-title" id="mod-title">Mod Title</h1>
+        <div class="mod-meta">
+          <div class="meta-item">
+            <i class="fas fa-tag"></i> <span id="mod-category">Category</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-star"></i> <span id="mod-type">Type</span>
+          </div>
+          <div class="meta-item" id="mod-price-container">
+            <span id="mod-price">Price</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mod Content -->
+      <div class="mod-content">
+        <div class="mod-description">
+          <h3><i class="fas fa-info-circle"></i> About This Mod</h3>
+          <p id="mod-full-description">Detailed description will appear here...</p>
+        </div>
+        
+        <div class="mod-info">
+          <h3><i class="fas fa-cog"></i> Mod Information</h3>
+          <div class="info-item">
+            <span class="info-label">Author:</span>
+            <span class="info-value" id="info-author">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Category:</span>
+            <span class="info-value" id="info-category">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Type:</span>
+            <span class="info-value" id="info-type">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Price:</span>
+            <span class="info-value" id="info-price">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Images:</span>
+            <span class="info-value" id="info-images">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Section -->
+      <div class="download-section" id="download-section">
+        <a href="#" class="download-btn" id="download-btn">
+          <i class="fas fa-download"></i> Download Mod
+        </a>
+      </div>
+
+      <!-- Navigation Section -->
+      <div class="navigation-section" style="text-align: center; margin: 30px 0;">
+        <a href="javascript:history.back()" class="btn btn-secondary" style="margin-right: 15px;">
+          <i class="fas fa-arrow-left"></i> Go Back
+        </a>
+        <a href="#" class="btn btn-primary" id="view-category-btn">
+          <i class="fas fa-th-large"></i> View All <span id="category-text">Mods</span>
+        </a>
+      </div>
+
+      <!-- Gallery Section -->
+      <div class="gallery-section" id="gallery-section">
+        <h3><i class="fas fa-images"></i> Image Gallery</h3>
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Gallery images will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get mod ID from URL parameter
+    function getModIdFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('id');
+    }
+    
+    // Load mod details
+    function loadModDetails() {
+      const modId = getModIdFromUrl();
+      
+      if (!modId) {
+        showError('No mod ID provided');
+        return;
+      }
+      
+      // Get mods from localStorage
+      const mods = JSON.parse(localStorage.getItem('mods')) || [];
+      const mod = mods.find(m => m.id == modId);
+      
+      if (!mod) {
+        showError('Mod not found');
+        return;
+      }
+      
+      // Display mod details
+      displayModDetails(mod);
+    }
+    
+    // Display mod details
+    function displayModDetails(mod) {
+      // Hide loading, show content
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('mod-content').style.display = 'block';
+      
+      // Set title
+      document.title = `${mod.title} - Mods Website`;
+      document.getElementById('mod-title').textContent = mod.title;
+      
+      // Format description as bullet points
+      const description = mod.description || 'No description available';
+      
+      // Split by both line breaks and periods, then filter out empty points
+      let descriptionPoints = [];
+      
+      // First split by line breaks
+      const lines = description.split('\n');
+      lines.forEach(line => {
+        if (line.trim()) {
+          // Then split each line by periods
+          const sentences = line.split('.').filter(sentence => sentence.trim().length > 0);
+          if (sentences.length > 0) {
+            descriptionPoints = descriptionPoints.concat(sentences);
+          } else {
+            // If no periods, add the whole line as one point
+            descriptionPoints.push(line.trim());
+          }
+        }
+      });
+      
+      let descriptionHTML = '';
+      if (descriptionPoints.length > 0) {
+        descriptionHTML = '<ul>';
+        descriptionPoints.forEach(point => {
+          if (point.trim()) {
+            descriptionHTML += `<li>${point.trim()}</li>`;
+          }
+        });
+        descriptionHTML += '</ul>';
+      } else {
+        descriptionHTML = `<p>${description}</p>`;
+      }
+      
+      document.getElementById('mod-full-description').innerHTML = descriptionHTML;
+      
+      // Set author
+      const author = mod.author || 'Unknown';
+      document.getElementById('info-author').textContent = author;
+      
+      // Set category and type
+      document.getElementById('mod-category').textContent = mod.category.toUpperCase();
+      document.getElementById('mod-type').textContent = mod.type.toUpperCase();
+      document.getElementById('info-category').textContent = mod.category.toUpperCase();
+      document.getElementById('info-type').textContent = mod.type.toUpperCase();
+      
+      // Set price
+      if (mod.price > 0) {
+        document.getElementById('mod-price').textContent = `₹${mod.price}`;
+        document.getElementById('info-price').textContent = `₹${mod.price}`;
+        document.getElementById('mod-price-container').innerHTML = `
+          <span class="price-tag">₹${mod.price}</span>
+        `;
+      } else {
+        document.getElementById('mod-price').textContent = 'FREE';
+        document.getElementById('info-price').textContent = 'FREE';
+        document.getElementById('mod-price-container').innerHTML = `
+          <i class="fas fa-gift"></i> <span class="free-tag">FREE</span>
+        `;
+      }
+      
+      // Set image count
+      const imageCount = mod.gallery ? mod.gallery.length : 1;
+      document.getElementById('info-images').textContent = `${imageCount} image${imageCount !== 1 ? 's' : ''}`;
+      
+      // Setup download button
+      if (mod.link) {
+        document.getElementById('download-btn').href = mod.link;
+        document.getElementById('download-section').style.display = 'block';
+      } else {
+        document.getElementById('download-section').style.display = 'none';
+      }
+      
+      // Setup category navigation
+      const categoryText = document.getElementById('category-text');
+      const viewCategoryBtn = document.getElementById('view-category-btn');
+      
+      categoryText.textContent = mod.category.charAt(0).toUpperCase() + mod.category.slice(1) + ' Mods';
+      
+      // Set the appropriate category page URL
+      if (mod.category === 'bus') {
+        viewCategoryBtn.href = 'bus.html';
+      } else if (mod.category === 'truck') {
+        viewCategoryBtn.href = 'truck.html';
+      } else if (mod.category === 'car') {
+        viewCategoryBtn.href = 'car.html';
+      } else if (mod.category === 'map') {
+        viewCategoryBtn.href = 'map.html';
+      } else if (mod.category === 'traffic') {
+        viewCategoryBtn.href = 'traffic.html';
+      } else {
+        viewCategoryBtn.href = 'allmods.html';
+      }
+      
+      // Load gallery
+      loadGallery(mod);
+    }
+    
+    // Load image gallery
+    function loadGallery(mod) {
+      const galleryGrid = document.getElementById('gallery-grid');
+      const images = mod.gallery || [mod.image];
+      
+      galleryGrid.innerHTML = '';
+      
+      images.forEach((imageUrl, index) => {
+        const galleryItem = document.createElement('div');
+        galleryItem.className = 'gallery-item';
+        galleryItem.onclick = () => openImageModal(imageUrl, mod.title);
+        
+        galleryItem.innerHTML = `
+          <img src="${imageUrl}" alt="${mod.title} - Image ${index + 1}" 
+               onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+        `;
+        
+        galleryGrid.appendChild(galleryItem);
+      });
+    }
+    
+    // Open image in modal (simple implementation)
+    function openImageModal(imageUrl, title) {
+      window.open(imageUrl, '_blank');
+    }
+    
+    // Show error message
+    function showError(message) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('error').innerHTML = `
+        <i class="fas fa-exclamation-triangle"></i> ${message}
+      `;
+    }
+    
+    // Load mod details when page loads
+    document.addEventListener('DOMContentLoaded', loadModDetails);
+  </script>
+</body>
+</html>
